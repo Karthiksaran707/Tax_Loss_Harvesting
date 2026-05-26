@@ -1,0 +1,417 @@
+.holdings-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===================================================
+   TABLE HEADER / CONTROLS AREA
+   =================================================== */
+.table-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-5);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.controls-left h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 2px;
+  color: var(--text-primary);
+}
+
+.holdings-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Search bar design */
+.search-box {
+  position: relative;
+  min-width: 280px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 10px 12px 10px 38px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.search-box input:focus {
+  border-color: var(--accent-blue);
+  background: var(--bg-elevated);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Loss makers only filter badge button */
+.btn-filter {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.btn-filter:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--text-muted);
+}
+
+.btn-filter.active {
+  background: var(--loss-red-bg);
+  border-color: var(--loss-red);
+  color: var(--loss-red-light);
+}
+
+.filter-badge {
+  font-size: 9px;
+  text-transform: uppercase;
+  background: var(--loss-red);
+  color: white;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 800;
+}
+
+/* ===================================================
+   RESPONSIVE TABLE CONTAINER
+   =================================================== */
+.table-responsive-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.holdings-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+/* Header Columns */
+.holdings-table th {
+  padding: var(--space-4) var(--space-4);
+  background: var(--bg-surface);
+  border-bottom: 1.5px solid var(--border-default);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+
+.holdings-table th.sortable {
+  cursor: pointer;
+}
+
+.holdings-table th.sortable:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.header-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-cell.align-right {
+  justify-content: flex-end;
+}
+
+.sort-icon-inactive {
+  color: var(--text-muted);
+  opacity: 0.4;
+  transition: opacity var(--transition-fast);
+}
+
+.holdings-table th.sortable:hover .sort-icon-inactive {
+  opacity: 0.8;
+}
+
+.sort-icon-active {
+  color: var(--accent-blue-light);
+}
+
+.info-icon {
+  color: var(--text-muted);
+}
+
+/* Table Body Rows */
+.holdings-table tr.table-row {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.holdings-table tr.table-row:hover {
+  background: var(--bg-elevated);
+}
+
+.holdings-table tr.table-row.row-selected {
+  background: rgba(59, 130, 246, 0.04);
+}
+
+.holdings-table tr.table-row.row-selected:hover {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.holdings-table tr.table-row.row-loss-making {
+  position: relative;
+}
+
+.holdings-table td {
+  padding: 14px var(--space-4);
+  vertical-align: middle;
+}
+
+/* Column specific widths/layouts */
+.column-checkbox {
+  width: 50px;
+  text-align: center;
+  padding-right: 0 !important;
+}
+
+.column-asset {
+  min-width: 220px;
+}
+
+.column-holdings {
+  min-width: 140px;
+}
+
+.column-price {
+  min-width: 120px;
+}
+
+.column-stcg {
+  min-width: 160px;
+}
+
+.column-ltcg {
+  min-width: 160px;
+}
+
+.column-harvest {
+  min-width: 150px;
+}
+
+.align-right {
+  text-align: right !important;
+}
+
+/* Asset details nested group */
+.asset-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.asset-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  object-fit: cover;
+}
+
+.asset-meta {
+  display: flex;
+  flex-direction: column;
+  max-width: 140px;
+}
+
+.asset-symbol {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.asset-name {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loss-tag {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background-color: var(--loss-red-bg);
+  color: var(--loss-red-light);
+  border: 1px solid var(--border-loss);
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 6px;
+}
+
+/* Multiline cells */
+.cell-multiline {
+  display: flex;
+  flex-direction: column;
+}
+
+.value-primary {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.value-secondary {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* dynamic Sell amount component input details */
+.sell-amount-container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border-default);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  min-width: 110px;
+  transition: all var(--transition-fast);
+}
+
+.sell-amount-container.sell-active {
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.05);
+}
+
+.sell-amount-val {
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.sell-active .sell-amount-val {
+  color: var(--gain-green-light);
+}
+
+.sell-badge {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gain-green-light);
+  margin-top: 2px;
+}
+
+/* Empty search states */
+.empty-table-state {
+  text-align: center;
+  padding: 48px var(--space-4) !important;
+}
+
+.empty-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  color: var(--text-muted);
+}
+
+.empty-message p {
+  font-size: 14px;
+}
+
+/* ===================================================
+   TABLE FOOTER & VIEW MORE BUTTONS
+   =================================================== */
+.table-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-4);
+}
+
+.btn-view-all {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  padding: 10px 24px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: all var(--transition-fast);
+}
+
+.btn-view-all:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--accent-blue-light);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.1);
+}
+
+/* Responsive Table layout */
+@media (max-width: 768px) {
+  .table-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls-right {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    min-width: 100%;
+  }
+
+  .btn-filter {
+    justify-content: center;
+  }
+}

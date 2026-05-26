@@ -1,0 +1,89 @@
+.error-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  width: 100%;
+}
+
+.error-card {
+  padding: 40px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  position: relative;
+  overflow: hidden;
+  background: rgba(239, 68, 68, 0.03);
+  border-color: rgba(239, 68, 68, 0.2);
+  box-shadow: var(--shadow-loss);
+}
+
+.error-glow {
+  position: absolute;
+  top: 40px;
+  width: 48px;
+  height: 48px;
+  background: var(--loss-red);
+  filter: blur(25px);
+  opacity: 0.15;
+}
+
+.error-icon {
+  color: var(--loss-red-light);
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
+
+.error-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.error-message {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--loss-red-light);
+  background: var(--loss-red-bg);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  width: 100%;
+}
+
+.error-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.btn-retry {
+  background: linear-gradient(135deg, var(--loss-red) 0%, #b91c1c 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+  transition: all var(--transition-fast);
+  margin-top: var(--space-2);
+}
+
+.btn-retry:hover {
+  background: linear-gradient(135deg, var(--loss-red-light) 0%, var(--loss-red) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+}
+
+.btn-retry:active {
+  transform: translateY(0);
+}

@@ -1,0 +1,336 @@
+.gains-cards-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.gains-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  overflow: hidden;
+  transition: all var(--transition-slow);
+}
+
+/* ===================================================
+   LEFT CARD — PRE-HARVEST (DARK CARBON)
+   =================================================== */
+.gains-card.pre-harvest {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-md);
+}
+
+.gains-card.pre-harvest:hover {
+  border-color: var(--border-active);
+  box-shadow: var(--shadow-lg);
+}
+
+.gains-card.pre-harvest .card-glass-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 10% 10%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ===================================================
+   RIGHT CARD — POST-HARVEST (DEEP INDIGO/BLUE GRADIENT)
+   =================================================== */
+.gains-card.post-harvest {
+  background: linear-gradient(135deg, #0e1e38 0%, #152b52 50%, #1c3d75 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: var(--shadow-md);
+}
+
+.gains-card.post-harvest.active-selection {
+  background: linear-gradient(135deg, #112547 0%, #1a3c73 50%, #2554a3 100%);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: var(--shadow-blue);
+}
+
+.gains-card.post-harvest .card-glass-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 90% 10%, rgba(6, 182, 212, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Sparkles animation when active */
+.card-sparkles {
+  position: absolute;
+  top: 24px;
+  right: 60px;
+  pointer-events: none;
+}
+
+.sparkle-anim {
+  color: var(--accent-cyan);
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
+
+/* Header areas */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-5);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.title-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.title-area h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.card-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  width: max-content;
+}
+
+.badge-slate {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+
+.badge-blue {
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--accent-blue-light);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.tooltip-icon {
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.tooltip-icon:hover {
+  color: var(--text-secondary);
+}
+
+/* Realised Gains Display */
+.realised-gains-section {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.realised-label-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.section-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.realised-value {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.text-gradient-glow {
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-blue-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.realised-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.text-white-50 {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Indicator pills for Post-Harvest */
+.indicator-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.save-pill {
+  background-color: var(--gain-green-bg);
+  color: var(--gain-green-light);
+  border: 1px solid var(--border-gain);
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
+
+.mirror-pill {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Breakdown Blocks */
+.gains-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: relative;
+  z-index: var(--z-base);
+}
+
+.breakdown-block {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition-base);
+}
+
+.breakdown-block:hover {
+  background: var(--bg-elevated);
+}
+
+.breakdown-block.glass-block {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.breakdown-block.glass-block:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.block-header {
+  margin-bottom: var(--space-3);
+}
+
+.block-header h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.stcg-theme h3 {
+  color: var(--accent-cyan);
+}
+
+.ltcg-theme h3 {
+  color: var(--accent-violet);
+}
+
+.block-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.row-label {
+  color: var(--text-secondary);
+}
+
+.row-value {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.row-val-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.block-divider {
+  height: 1px;
+  background-color: var(--border-subtle);
+  margin: var(--space-2) 0;
+}
+
+.block-divider.glass-divider {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.net-row {
+  padding-top: 4px;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+/* Colored values */
+.profit-color {
+  color: var(--gain-green);
+}
+
+.profit-color-bright {
+  color: var(--gain-green-light);
+}
+
+.loss-color {
+  color: var(--loss-red);
+}
+
+.loss-color-bright {
+  color: var(--loss-red-light);
+}
+
+/* Difference tags */
+.diff-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.diff-pill.favorable {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--gain-green-light);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.diff-pill.unfavorable {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--loss-red-light);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Responsive Grid */
+@media (max-width: 992px) {
+  .gains-cards-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}

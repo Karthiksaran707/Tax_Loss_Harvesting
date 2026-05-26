@@ -1,0 +1,100 @@
+/* ===================================================
+   CSS DESIGN TOKENS — Tax Loss Harvesting Dashboard
+   =================================================== */
+
+:root {
+  /* ---------- Typography ---------- */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+
+  /* ---------- Color Palette ---------- */
+  /* Background layers */
+  --bg-base:        #0a0e1a;
+  --bg-surface:     #0f1629;
+  --bg-card:        #131b2e;
+  --bg-elevated:    #1a2540;
+  --bg-hover:       #1e2d4a;
+
+  /* Brand & Accent */
+  --accent-blue:    #3b82f6;
+  --accent-blue-light: #60a5fa;
+  --accent-violet:  #7c3aed;
+  --accent-cyan:    #06b6d4;
+
+  /* Gain / Loss */
+  --gain-green:     #10b981;
+  --gain-green-light: #34d399;
+  --gain-green-bg:  rgba(16, 185, 129, 0.1);
+  --loss-red:       #ef4444;
+  --loss-red-light: #f87171;
+  --loss-red-bg:    rgba(239, 68, 68, 0.1);
+
+  /* Savings */
+  --save-gold:      #f59e0b;
+  --save-gold-light:#fbbf24;
+  --save-gold-bg:   rgba(245, 158, 11, 0.12);
+
+  /* Text */
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  --text-label:     #cbd5e1;
+
+  /* Borders */
+  --border-subtle:  rgba(148, 163, 184, 0.08);
+  --border-default: rgba(148, 163, 184, 0.15);
+  --border-active:  rgba(59, 130, 246, 0.4);
+  --border-gain:    rgba(16, 185, 129, 0.25);
+  --border-loss:    rgba(239, 68, 68, 0.25);
+
+  /* Glassmorphism */
+  --glass-bg:       rgba(255, 255, 255, 0.03);
+  --glass-border:   rgba(255, 255, 255, 0.08);
+  --glass-blur:     blur(16px);
+
+  /* Gradients */
+  --gradient-blue:  linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #2563eb 100%);
+  --gradient-dark:  linear-gradient(135deg, #0f1629 0%, #131b2e 100%);
+  --gradient-card:  linear-gradient(135deg, rgba(59,130,246,0.05) 0%, rgba(124,58,237,0.05) 100%);
+  --gradient-gain:  linear-gradient(135deg, rgba(16,185,129,0.15) 0%, rgba(6,182,212,0.1) 100%);
+  --gradient-loss:  linear-gradient(135deg, rgba(239,68,68,0.15) 0%, rgba(245,158,11,0.1) 100%);
+
+  /* Shadows */
+  --shadow-sm:      0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:      0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:      0 8px 32px rgba(0,0,0,0.6);
+  --shadow-blue:    0 0 20px rgba(59,130,246,0.2), 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-gain:    0 0 16px rgba(16,185,129,0.15);
+  --shadow-loss:    0 0 16px rgba(239,68,68,0.15);
+  --shadow-save:    0 0 24px rgba(245,158,11,0.2), 0 4px 16px rgba(0,0,0,0.4);
+
+  /* Spacing */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+
+  /* Border Radius */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Z-index */
+  --z-base:    1;
+  --z-overlay: 10;
+  --z-modal:   100;
+  --z-toast:   1000;
+}
